@@ -1,66 +1,295 @@
-# CARE-AI Africa — Collaborative application review
+# CARE-AI Africa
 
-A responsive, offline-capable web interface for the proposed type 2 diabetes research application in Burkina Faso. The system is designed for multiple healthcare facilities; the first prospective feasibility site will be selected separately.
+**Digital Clinical Decision Support and Local-Language Health Literacy**
 
-**Review version only. Use fictional data.** No clinical diagnosis, prescribing, risk estimate or treatment recommendation is generated. No data are sent to a server. Not an authorized medical device or production clinical system.
+## 1. Project Overview
 
-## Open the application
+CARE-AI Africa is a multilingual, offline-capable digital health research application designed to support type 2 diabetes management, clinical decision-making workflows and health literacy in primary healthcare settings in Burkina Faso.
 
-Open `index.html` in a recent browser (Chrome, Firefox or Edge) on a computer, Android phone or tablet. This self-contained application has no external dependencies and works without an internet connection; external clinical-reference links require connectivity.
+The application is designed for multiple healthcare facilities. An initial healthcare facility will be selected for feasibility assessment and pilot implementation.
 
-To share the running web interface, publish these files on a private authorized web server or GitHub Pages if public release is approved. On GitHub, upload the repository contents to the main branch and select Settings → Pages → Deploy from a branch → main → / (root). GitHub will show the URL when deployment completes. This package has not been published to an external site.
+## 2. Access the Application
 
-## Review the two user spaces
+**[Open CARE-AI Africa – Interactive Web Application](https://ismo168.github.io/care-ai-africa/)**
 
-### Healthcare professional
+**[GitHub Repository](https://github.com/ismo168/care-ai-africa)**
 
-1. Select a fictional facility and register a patient using the generated identifier.
-2. Open the patient record and begin a consultation.
-3. Complete six guided steps: history, measurements, complications, clinician decision, education/comprehension and follow-up.
-4. Document a clinician's fictional decision and confirm review. Save the consultation.
-5. View the consultation in the patient record and the simulated DHIS2 pending queue.
-6. Open the guideline library and review the French-language clinical data fields.
+The web application is intended for collaborative review by researchers, healthcare professionals, software developers and language specialists.
 
-### Patient
+The online interface will be accessible once GitHub Pages deployment is completed.
 
-1. Change to the patient space.
-2. Choose the education language (French, Dioula or Mooré).
-3. Consult the audio catalogue and personal follow-up page.
-4. The patient space displays a fixed fictional patient, CA-001; it cannot browse the professional registry. This separation models the workflow, **not an authentication or access-control mechanism**.
+Alternatively, download the repository and open `index.html` using Chrome, Firefox or Edge on a computer, smartphone or tablet.
 
-### Import prerecorded audio
+**Current status:** Research and collaborative review version. Use fictional patient data only. The application does not generate clinical diagnoses, prescriptions, risk estimates or therapeutic recommendations.
 
-In the healthcare professional space, open **Paramètres → Enregistrements audio**. Select a language and topic, then choose your own approved MP3, WAV, OGG or M4A file. The audio button now becomes available for that topic and language in both spaces, subject to the browser's supported codecs. Audio files stay in memory for the current session. This package contains no language recordings and does not fabricate translations. Recordings must be approved by local speakers and clinical reviewers before real use.
+## 3. Application Interfaces
 
-### Translation
+### Healthcare Professional Space
 
-The UI defaults to French. Dioula and Mooré are selectable language packs. The current fallback is French wherever reviewed translations are absent. A starter `translation-template.json` maps common French labels to French text. Replace its values with validated translations, then import it from **Paramètres → Traduction de l’interface**. The export button can export additional encountered interface labels. The template is an initial dictionary, not a complete certified translation of the application. Some clinical labels and explanatory strings remain French pending complete localization.
+- Healthcare facility selection.
+- Patient registration and identification.
+- Electronic patient records.
+- Structured diabetes consultation.
+- Documentation of clinician decisions.
+- Patient education and comprehension assessment.
+- Follow-up planning.
+- Simulated DHIS2 synchronization queue.
+- Clinical reference library.
 
-## Clinical reference sources
+The consultation workflow includes six steps:
 
-- WHO. *HEARTS-D: diagnosis and management of type 2 diabetes* (2020): https://www.who.int/publications/i/item/WHO-UCN-NCD-20.1
-- Burkina Faso Ministry of Health. *Protocoles de prise en charge des maladies non transmissibles pour les médecins non spécialistes au niveau périphérique*, Module 2: Diabète sucré. https://anrp.info/wp-content/uploads/2024/12/Protocoles-de-prise-en-charge-des-maladies-non-transmissibles-pour-les-medecins-non-specialistes-au-niveau-peripherique.pdf
+1. Medical history.
+2. Clinical measurements.
+3. Assessment of complications.
+4. Documentation of clinical decisions.
+5. Patient education and comprehension.
+6. Follow-up planning.
 
-The references inform the proposed documentation workflow. The applicable national version, explicit decision rules, contraindications, treatment logic, safety and local validation must be confirmed before any clinical use. The app does not implement therapeutic recommendations or individual benefit–harm estimates. Neither institution nor WHO is represented as endorsing the software.
+### Patient Space
 
-## DHIS2 pathway
+- Diabetes awareness and education.
+- Local-language audio catalogue.
+- Personal follow-up information.
+- Language selection.
+- Accessible interface for users with limited literacy.
 
-Prepare future integration using the DHIS2 Tracker data model: tracked entity (patient), enrollment (diabetes programme), consultation and follow-up events, and mappings for organisation units, data elements and option sets. The review app only maintains a local in-memory queue and exports fictional JSON. It does not implement the DHIS2 API, authorization or metadata mapping, and cannot synchronize with any live DHIS2 instance.
+The current patient interface uses a fixed fictional patient, CA-001. Separation between the professional and patient spaces represents the intended workflow, not a validated authentication or access-control system.
 
-## Screenshots
+## 4. Local-Language Health Literacy
 
-Actual browser renders, not Android screenshots. See `screenshots/` for 13 images, including the six consultation steps, desktop and mobile views.
+The application is designed to support three languages:
 
-| Access | Provider dashboard | Patient audio |
-| --- | --- | --- |
-| <img src="screenshots/01-access-desktop.png" width="300" alt="Access"> | <img src="screenshots/02-provider-desktop.png" width="300" alt="Dashboard"> | <img src="screenshots/08-patient-audio-desktop.png" width="300" alt="Audio"> |
+| Language | Interface | Prerecorded audio |
+|---|---|---|
+| French | Available | Import supported |
+| Dioula | Selectable; translation pending | Import supported |
+| Mooré | Selectable; translation pending | Import supported |
 
-## Implementation boundaries
+French is currently used as the default language when validated translations are unavailable.
 
-The review application holds fictional records, the language dictionary, and selected audio files in browser memory only. Closing the tab resets the session. It has no backend, database, patient identity matching, real clinical decision engine, production access controls, audit logs, secure offline persistence, or data transfer. A local encrypted database, user management, reviewed translations, prerecorded audio packs, testable rules, valid security controls and approved clinical implementation are necessary before handling real data.
+### Prerecorded Audio
 
-An Android build of this new interface has not been generated yet. The earlier v0.1 APK is a separate, older artifact. The web UI is intended for collaborator review before rebuilding the APK.
+Healthcare professionals and authorized project contributors can import prerecorded audio through:
 
-## Project
+**Paramètres → Enregistrements audio**
 
-CARE-AI Africa — proposed collaboration in health informatics and clinical epidemiology. No publication or institutional approval is implied. Confirm licensing and partner authorizations before public repository release.
+Supported formats include MP3, WAV, OGG and M4A, depending on browser compatibility.
+
+Planned educational topics include:
+
+- Understanding diabetes.
+- Healthy nutrition.
+- Physical activity.
+- Treatment adherence.
+- Recognition of warning signs.
+- Follow-up and prevention of complications.
+
+Audio recordings must be reviewed by clinical experts and local-language speakers before implementation.
+
+No prerecorded language content is included in the current package. Imported audio remains available during the current browser session only.
+
+### Translation Resources
+
+The repository includes `translation-template.json`, which provides an initial dictionary for interface localization.
+
+Validated translations can be imported through:
+
+**Paramètres → Traduction de l’interface**
+
+Complete linguistic and cultural validation remains necessary.
+
+## 5. Clinical Reference Framework
+
+The proposed clinical decision support component will be informed by international and national clinical guidelines.
+
+### World Health Organization
+
+WHO. HEARTS-D: Diagnosis and management of type 2 diabetes (2020).
+
+https://www.who.int/publications/i/item/WHO-UCN-NCD-20.1
+
+### Burkina Faso National Guidelines
+
+Ministry of Health. Protocoles de prise en charge des maladies non transmissibles pour les médecins non spécialistes au niveau périphérique. Module 2: Diabète sucré.
+
+[Access the national clinical guidelines](https://anrp.info/wp-content/uploads/2024/12/Protocoles-de-prise-en-charge-des-maladies-non-transmissibles-pour-les-medecins-non-specialistes-au-niveau-peripherique.pdf)
+
+These references inform the proposed clinical documentation workflow.
+
+Explicit clinical decision rules, treatment algorithms, contraindications and safety mechanisms must be reviewed and validated before implementation.
+
+The current application does not provide automated therapeutic recommendations. Reference to these guidelines does not imply institutional endorsement.
+
+## 6. DHIS2 Interoperability
+
+CARE-AI Africa is designed to support future interoperability with national health information systems, particularly DHIS2 Tracker.
+
+The proposed integration includes:
+
+- Tracked entities for patient registration.
+- Diabetes programme enrollment.
+- Consultation and follow-up events.
+- Organisation unit mapping.
+- Data element and option set mapping.
+- Offline data collection.
+- Secure synchronization when connectivity becomes available.
+
+The current version provides a simulated synchronization queue and fictional JSON export.
+
+Live DHIS2 API integration, authentication, metadata mapping and data synchronization have not yet been implemented.
+
+## 7. Application Screenshots
+
+### Access Interface
+
+![Access Interface](screenshots/01-access-desktop.png)
+
+### Healthcare Professional Dashboard
+
+![Healthcare Professional Dashboard](screenshots/02-provider-desktop.png)
+
+### Patient Audio and Health Education
+
+![Patient Audio Interface](screenshots/08-patient-audio-desktop.png)
+
+Additional desktop and mobile screenshots, including the six consultation steps, are available in the [screenshots directory](screenshots/).
+
+These screenshots represent actual browser renders of the web application, not an Android APK.
+
+## 8. Technical Architecture
+
+### Current implementation
+
+- HTML5.
+- CSS.
+- JavaScript.
+- Responsive desktop and mobile interfaces.
+- Offline-capable, self-contained web application.
+- Temporary in-memory data management.
+- JSON import and export.
+- Local audio playback.
+
+### Planned implementation
+
+- Android mobile application.
+- Secure local database.
+- Offline data persistence.
+- Authentication and role-based access.
+- Validated clinical decision support engine.
+- DHIS2 REST API integration.
+- Secure data synchronization.
+- Audit logs and data protection mechanisms.
+
+## 9. Development Roadmap
+
+### Phase 1 — Collaborative Review
+
+- [x] Web application interface.
+- [x] Healthcare professional space.
+- [x] Patient space.
+- [x] Structured consultation workflow.
+- [x] Audio import functionality.
+- [x] Translation import functionality.
+- [x] Simulated DHIS2 workflow.
+- [ ] Collaborative usability review.
+
+### Phase 2 — Clinical and Linguistic Validation
+
+- [ ] Review of national and WHO guidelines.
+- [ ] Clinical decision rules development.
+- [ ] Clinical safety assessment.
+- [ ] Dioula translation and validation.
+- [ ] Mooré translation and validation.
+- [ ] Prerecorded audio production and validation.
+
+### Phase 3 — Technical Development
+
+- [ ] Secure local database.
+- [ ] Authentication and access control.
+- [ ] DHIS2 interoperability.
+- [ ] Android application development.
+- [ ] APK generation and testing.
+
+### Phase 4 — Research and Field Evaluation
+
+- [ ] Ethics and regulatory approvals.
+- [ ] Healthcare facility selection.
+- [ ] Healthcare professional training.
+- [ ] Feasibility assessment.
+- [ ] Usability and acceptability evaluation.
+- [ ] Clinical safety and implementation evaluation.
+
+## 10. Collaborative Review
+
+Contributors are invited to review:
+
+- Clinical workflow and consultation steps.
+- Relevance of collected clinical information.
+- User interface and navigation.
+- Patient education content.
+- Local-language accessibility.
+- Clinical safety requirements.
+- DHIS2 interoperability requirements.
+- Feasibility in primary healthcare settings.
+
+Feedback can be submitted through [GitHub Issues](https://github.com/ismo168/care-ai-africa/issues).
+
+Additional review documents:
+
+- [Review Checklist](REVIEW_CHECKLIST.md)
+- [Test Report](TEST_REPORT.md)
+- [Translation Template](translation-template.json)
+
+## 11. Data Protection and Clinical Safety
+
+The current application is intended exclusively for research preparation and collaborative review.
+
+- Use fictional patient data only.
+- No patient data are transmitted to a server.
+- Records are temporarily held in browser memory.
+- Closing the application resets the session.
+- No production authentication or secure data persistence is implemented.
+- No automated clinical diagnosis or treatment recommendation is generated.
+
+The application is not an authorized medical device or production clinical system.
+
+Clinical validation, security assessment, ethical approval and applicable regulatory authorization are required before real-world clinical implementation.
+
+## 12. Android Application
+
+The current web interface will inform the development of a future Android application.
+
+An Android APK corresponding to this updated interface has not yet been generated. The earlier v0.1 APK is a separate development artifact.
+
+## 13. Research and Collaboration
+
+CARE-AI Africa is a proposed interdisciplinary research initiative combining:
+
+- Health informatics.
+- Digital health.
+- Artificial intelligence.
+- Clinical epidemiology.
+- Digital health literacy.
+- Local-language technologies.
+- Implementation research.
+- Health information systems.
+
+## 14. Project Initiator
+
+**Ismaila OUEDRAOGO, PhD**
+
+Researcher in Medical Informatics and Digital Health
+
+Université Nazi Boni, Burkina Faso
+
+Research profile, publications and datasets:
+
+https://ismo168.github.io/blog/
+
+## 15. License
+
+Apache License 2.0.
+
+Third-party clinical references, audio recordings and translation resources remain subject to their respective licensing and authorization requirements.
+
+No institutional endorsement or formal research partnership is implied. Partner authorizations and applicable licensing requirements must be confirmed before public release.
